@@ -1,0 +1,145 @@
+Procedural Programming:
+
+Follows a top down approach where the main function calls other subroutines or functions to achieve a task.
+
+Examples:
+
+C, Fortran, Pascal  
+
+Object Oriented Programming:
+
+Real world  components are modelled as objects.
+
+Each real world component has state and behaviour.
+
+
+State is modelled as data member and behaviour is modelled as method(function).
+
+Examples:
+C++, Java, C#
+
+
+Functional Programming:
+
+Functions are treated as values.
+A function can be passed as an argument to another function.
+A function can return another function.
+Functional Programming supports anonymous functions(functions without name).
+
+Examples:
+Scala, Python, Groovy, JavaScript
+
+An interface is a collection of java functions without implementations(abstract  methods).
+
+From java 8,
+
+An interface can have both abstract and non abstract methods.
+
+
+interface I{
+	void m1();
+	default void m2(){
+		......
+	}
+	void m3();
+}
+
+class A implements I{
+	public void m1(){
+	}
+	public void m3(){
+	}
+}
+
+
+Functional Interface:
+
+Functional Interface is a special interface which contains exactly one abstract method.
+
+I2 i2=()->System.out.println("method test");
+
+anything left  to ->-------list of arguments
+anything right to ->------method body----if there is a single line in method body, we need not use braces.
+
+
+@FunctionalInterface annotation ensures that the interface does not allow more than abstract method to be declared within it.
+
+
+Method Reference:
+
+It is a shorthand notation of lambda expression.
+
+
+interface I4{
+	String greet(String name);
+}
+
+class X{
+	static String message(String n){
+		return "Good Morning "+n;
+	}
+}
+
+
+I4 i=n->"Good Morning "+n;
+
+can also be written as
+
+I4 i=X::message;
+
+:: is called method reference operator.
+
+special type of  non static reference:
+
+Reference to an instance method of an arbitrary object of a particular type.
+
+(obj,args)->obj.instanceMethod(args)
+
+can be written as 
+
+obj::instanceMethod.
+
+Constructor Reference:
+
+A constructor  reference can be created using the class name and the new operator.
+
+
+classname::new
+
+
+Predefined functional interfaces :
+
+interface Runnable{
+	void run();
+}
+
+interface Comparable<T>{
+	public int compreTo(T t);
+}
+
+
+
+
+classpath:
+
+Classpath is the location where java compiler(javac) and jvm(java) search for java classes or packages.
+Classpath may be another project or directory or jar file.
+
+Jar(Java Archive) file is collection of java classes in compressed format.
+
+
+In traditional classpath, all the classes in the .jar files are accessible.
+
+If you want to restrict only few packages to be   accessible outside, that is impossible with classpath.
+
+To address this problem, in java 9 modulepath was introduced.
+
+Module:
+
+Another level of encapsulation above packages.
+
+A module is a collection of reusable group of related packages as well as resources and a module descriptor(module-info.java).
+
+
+
+	
