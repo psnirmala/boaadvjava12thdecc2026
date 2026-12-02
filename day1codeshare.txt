@@ -1,0 +1,338 @@
+
+
+package com.boa.training.functional;
+
+interface I1{
+        void test();
+}
+
+class C implements I1{
+
+        @Override
+        public void test() {
+                // TODO Auto-generated method stub
+                System.out.println("method test");
+        }
+        
+}
+
+public class BeforeJava8Approach {
+public static void main(String[] args) {
+        I1 i1=new C();
+        i1.test();
+}
+}
+
+
+package com.boa.training.functional;
+
+interface I2{
+        void test();
+}
+
+
+
+public class FromJava8Approach {
+public static void main(String[] args) {
+        I2 i2=()->{
+                System.out.println("method test");
+                System.out.println("next line within lambda expression");
+        };
+        i2.test();
+
+}
+}
+
+
+}
+
+package com.boa.training.functional;
+
+interface I3{
+        String greet(String name);
+}
+
+public class LambdaTest1 {
+public static void main(String[] args) {
+        I3 i3=n->{
+                System.out.println("implementing greet ");
+                return "Welcome "+n;
+        };
+        System.out.println(i3.greet("Arvind"));
+}
+}
+
+
+
+package com.boa.training.functional;
+interface I4{
+        String greet(String name);
+        
+        
+}
+
+class X{
+        static String sayGoodMorning(String n) {
+                return "Good Morning "+n;
+        }
+}
+public class MethodRefTest1 {
+
+        public static void main(String[] args) {
+                // TODO Auto-generated method stub
+                I4 i=X::sayGoodMorning;
+                String msg=i.greet("Arjun");
+                System.out.println(msg);
+                printMsg(X::sayGoodMorning,"Deva");
+                printMsg(a->"Good  Afternoon "+a,"Akash");
+
+        }
+        
+        static void printMsg(I4 i4,String name) {
+                System.out.println(i4.greet(name));
+        }
+
+}
+
+
+
+package com.boa.training.functional;
+
+interface I5{
+        String greet(String s);
+}
+class  P{
+        String message(String name) {
+                return "Do well "+name;
+        }
+}
+
+public class MethodRef2 {
+public static void main(String[] args) {
+        P p1=new P();
+        I5 i=p1::message;
+        System.out.println(i.greet("Arjun"));
+}
+}
+
+
+
+package com.boa.training.functional;
+
+interface B{
+        String getData(String s1,String s2);
+}
+
+public class MethodRefTest3 {
+public static void main(String[] args) {
+        B b=(x,y)->x.concat(y);
+        String c=b.getData("New ", "Delhi");
+        System.out.println(c);
+        b=String::concat;
+        c=b.getData("Greater ", "Noida");
+        System.out.println(c);
+        
+        
+}
+}
+
+
+
+
+package com.boa.training.functional;
+
+class D{
+        void test(int a,String b,double c) {
+                System.out.println("processing "+a+" , "+b+" and "+c);
+        }
+}
+
+interface J{
+        void method1(D d,int x,String y,double z);
+}
+public class MethodRefTest4 {
+public static void main(String[] args) {
+        J j=(a,b,c,d)->a.test(b, c, d);
+        D d=new D();
+        j.method1(d, 4, "sample string", 20.45);
+        
+        j=D::test;
+        j.method1(d, 5, "another string", 34.45);
+}
+}
+
+
+package com.boa.training.functional;
+
+
+interface K{
+        String transform(String s);
+}
+public class MethodRefTest5 {
+public static void main(String[] args) {
+        
+        K k=s->s.toUpperCase();
+        System.out.println(k.transform("hello"));
+        k=String::toUpperCase;
+        System.out.println(k.transform("hello"));
+        k=String::toLowerCase;
+        System.out.println(k.transform("Hello World"));
+        
+}
+}
+
+package com.boa.training.functional;
+class Customer{
+        private int id;
+        private String name;
+        Customer(){
+                id=0;
+                name="unknown";
+        }
+        Customer(int id){
+                this.id=id;
+                name="Unknown";
+        }
+    Customer(int id, String name) {
+        
+                this.id = id;
+                this.name = name;
+        }
+        @Override
+        public String toString() {
+                return "Customer [id=" + id + ", name=" + name + "]";
+        }
+        
+        
+}
+
+interface CustomerFactory1{
+        Customer createCustomer();
+}
+
+interface CustomerFactory2{
+        Customer createCustomer(int id);
+}
+interface CustomerFactory3{
+        Customer createCustomer(int id,String name);
+}
+
+
+public class ConstructorRefTest1 {
+
+        public static void main(String[] args) {
+                // TODO Auto-generated method stub
+                CustomerFactory1 factory1=Customer::new;
+                CustomerFactory2 factory2=Customer::new;
+                CustomerFactory3 factory3=Customer::new;
+                
+                Customer customer1=factory1.createCustomer();
+                Customer customer2=factory2.createCustomer(45221);
+                Customer customer3=factory3.createCustomer(23232,"Akash");
+                
+                System.out.println(customer1);
+                System.out.println(customer2);
+                System.out.println(customer3);
+                
+        }
+
+}
+
+
+package com.boa.training.functional;
+
+public class ExistingFunctionalIntf1 {
+        public static void main(String[] args) {
+                Runnable r1=()->{
+                        for(int i=1;i<=50;i++) {
+                                System.out.println("thread-1 "+i);
+                        }
+                };
+
+                Runnable r2=()->{
+                        for(int i=1;i<=50;i++) {
+                                System.out.println("thread-2 "+i);
+                        }
+                };
+
+                Thread first=new Thread(r1);
+                first.start();
+                
+                Thread second=new Thread(r2);
+                second.start();
+                
+        
+        }
+
+}
+
+
+package com.boa.training.first;
+
+public class Sample {
+        public void print() {
+                System.out.println("print method in class Sample under com.boa.training.first package");
+        }
+
+}
+
+
+package com.boa.training.second;
+import com.boa.training.first.Sample;
+public class Test {
+public static void main(String[] args) {
+        Sample sample=new Sample();
+        sample.print();
+}
+
+}
+
+jar  tvf c:\jars\x.jar
+
+cd C:\Users\admin\eclipse-workspace\day1_yproject
+
+dir/s/b
+
+cd bin
+
+java com.boa.training.second.Test //will fail
+
+java -classpath c:\jars\x.jar; com.boa.training.second.Test
+
+package com.boa.training.next;
+
+public class A {
+        public void print() {
+                System.out.println("print method in class A under com.boa.training.next package");
+        }
+}
+
+
+jar  tvf c:\jars\x.jar 
+
+Test.java
+
+
+package com.boa.training.second;
+import com.boa.training.first.Sample;
+import com.boa.training.next.A;
+public class Test {
+public static void main(String[] args) {
+        Sample sample=new Sample();
+        sample.print();
+        
+        A a=new A();
+        a.print();
+}
+}
+
+java -classpath c:\jars\x.jar; com.boa.training.second.Test
+
+
+module day1_xmoduleprj {
+        exports com.boa.training.first;
+}
+cd C:\Users\admin\eclipse-workspace\day1_ymoduleprj
+cd bin
+
+https://github.com/psnirmala/boaadvjava12thdecc2026.git
