@@ -1,0 +1,185 @@
+In module-info.java,
+
+requires-----I need this module.
+
+requires transitive----I need this module and my dependent modules should also be able to access it.
+
+A record is technically a java class which automatically includes getter/setter methods, constructors, 
+equals(), hashCode() and toString() method.
+
+List:
+	Ordered Collection(first added item will be the first item)
+	Allows Duplicates.
+
+
+
+Set:
+
+	Unordered Collection(first added item may not be the first item)
+	Does not allow Duplicates.
+
+
+The hashCode() and equals() methods are defined in Object class and are used to compare object quality.
+
+The  hashcode method can be overridden to generate a unique integer for each object.
+If the hashcode value of 2 objects are same , it uses equals method to compare  the object's data members and then it comes to a conclusion whether the objects are equal.
+
+When objects are added to Treeset, either the  objects should be Comparable or an object of Comparator should be passed as an argument to the constructor of Treeset.
+
+compareTo method's return value:
+
+<0-----current element will be before the element to be added
+>0-----current element will be after the element to be added
+=0-----assumes equal---so will not be added to the treeset.
+
+
+Multithreading:
+
+A thread is part of a program.
+When multiple parts of the same program run concurrently , it is called multi-threading.
+
+interface Runnable{
+	void run();
+}
+
+class  Thread implements Runnable{
+...
+}
+
+
+client tier---------->presentation tier------------>business tier------>integration tier----->resource tier
+						    service tier	dao layer		DB
+
+
+client tier runs within the browser.
+technlogies used: html,js,css,type script,angular,react
+
+
+presentation tier is responsible for generating html,js and css content which is executed by the browser.
+
+technologies used: servlets, jsp, spring webmvc 
+
+Spring MVC is built on top of servlets.
+
+The servlets or jsps can be run only a java based webcontainer.
+
+Very commonly the java web containers are called servlet containers.
+
+Examples: Tomcat, Jetty
+The servlet containers start a separate thread for each request and sends the response.
+
+business tier  is responsible for providing the business logic.
+
+Technolgies used: Plain spring objects, EJB 
+
+
+integration tier provides a loose coupling between the business tier and the resource tier(DB).
+Technologies used: JDBC,Hibernate, JPA
+
+Servlet is a server side java program which can generate dynamic web  content.
+
+All servlets extend from a super class called HttpServlet.
+
+HttpServlet contains two common methods.
+
+1. doGet--------handles get requests
+2. doPost-------handles post requests
+
+war format:
+
+war---web archive
+
+The web applications in java are packaged in war format.
+
+Technically it is a jar file format to package web applications.
+
+war file format:
+
+	document-base(root)-----html,css,js files
+		|
+	     WEB-INF----(web.xml)
+		|
+	     --------------
+	     |		  |
+	  classes	lib
+	     |		 |
+	   *.class	*.jar	
+
+
+
+Spring Framework:
+
+It is a popular open source java framework used to develop enterprise applications.
+
+
+Standalone Application + Middleware Services = Enterprise application
+
+Middleware services include
+
+Life cycle management of objects
+multithreading
+networking
+database connection pooling
+transaction
+security
+
+some services like multithreading, networking, database connection pooling and security can be taken care by web containers like tomcat.
+
+Services like Life cycle management of objects and  transaction can be taken care by frameworks like spring.
+
+Dependency Injection(Inversion of Control):
+	When  one object depends on another object , the needed object is automatically created and injected into the dependent object.
+
+
+class Address{
+	private String location;
+	private String city;
+.......
+}
+class Customer{
+	private int custId;
+	private String name;
+	private Address address;
+
+
+
+}
+Customer c=new Customer();
+c.setCustId(2333);
+c.setName("Arvind");
+Address a=new Address();
+a.setLocation("Ameerpet");
+a.setCity("Hyderabad");
+c.setAddress(a);
+
+Maven Tool:
+
+In java community forum, there is a common agreement that all open source libraries will be hosted in a global maven repository (http://mvnrepository.com).
+Each library is identified by a maven dependency.
+Using maven tool, you will be able to download that library and build the application.
+
+Each maven dependency has 3 attributes.
+
+group-id---------company name  or project
+artifact-id-------application name
+version------------version of the application
+
+pom.xml------maven config file---maven dependencies are configured here.
+
+When a spring application starts, the Ioc Container is created.
+Within this container, the spring bean objects will be created and made available to the clients.
+The bean objects that should be added to the container should be defined within the configuration class.
+
+
+class Customer{
+
+	
+	@Autowired
+	private Address address;
+}
+
+The autowired annotation will automatically inject an available address object into the customer object.
+
+Developing a web application using Spring without spring boot:
+
+

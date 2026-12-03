@@ -1,0 +1,1081 @@
+https://github.com/psnirmala/boaadvjava12thdecc2026
+
+
+java --module-path c:\jars\xmodule.jar;c:\jars\ymodule.jar -m day1_ymoduleprj/com.boa.training.second.Test
+
+
+
+
+package com.boa.training.second;
+
+public class B {
+        public void print() {
+                System.out.println("print method in class B of com.boa.training.second package under ymodule");
+        }
+}
+
+
+
+module day2_ymoduleprj {
+        requires day2_xmoduleprj;
+        exports com.boa.training.second;
+}
+
+
+day2_zmoduleprj
+
+package com.boa.training.third;
+
+import com.boa.training.first.Sample;
+import com.boa.training.second.B;
+
+
+public class Test {
+        public static void main(String[] args) {
+                B b=new B();
+                b.print();
+                Sample sample=new Sample();
+                sample.print();
+        }
+
+}
+
+
+
+module day2_zmoduleprj {
+        requires day2_ymoduleprj;
+        requires day2_xmoduleprj;
+}
+
+module day2_ymoduleprj {
+        requires transitive day2_xmoduleprj;
+        exports com.boa.training.second;
+}
+
+module day2_zmoduleprj {
+        requires day2_ymoduleprj;
+       // requires day2_xmoduleprj;
+}
+
+
+package com.boa.training.jdk21features;
+
+public record Employee(int id,
+                String name,
+                String designation) {}
+
+
+
+package com.boa.training.jdk21features;
+
+public class UseRecord {
+public static void main(String[] args) {
+        Employee employee=new Employee(12133, "Rajiv",
+                        "Developer");
+        System.out.println(employee.id()+"\t"+
+                        employee.name()+"\t"+employee.designation());
+        System.out.println(employee);
+}
+}
+
+package com.boa.training.jdk21features;
+
+public class TemplateProcessor {
+public static void main(String[] args) {
+        String name="Arjun";
+        int age=25;
+        
+        String result=String.format("Name: %s, Age: %d",name,age);
+        System.out.println(result);
+}
+}
+
+
+package com.boa.training.collections;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+public class ArrayListTest1 {
+
+        public static void main(String[] args) {
+                // TODO Auto-generated method stub
+                List<String> list=new ArrayList<>();
+                list.add("apple");
+                list.add("orange");
+                list.add("banana");
+                System.out.println("using enhanced for loop");
+                for(String s:list) {
+                        System.out.println(s);
+                }
+                
+                System.out.println("using iterator");
+                Iterator<String> it=list.iterator();
+                while(it.hasNext()) {
+                        System.out.println(it.next());
+                }
+                
+                System.out.println("using foreach-----modern way");
+                list.forEach(elt->System.out.println(elt));
+                
+
+        }
+
+}
+
+
+package com.boa.training.collections;
+
+
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
+public class SetTest {
+
+        public static void main(String[] args) {
+                // TODO Auto-generated method stub
+                Set<String> set=new HashSet<String>();
+                set.add("apple");
+                set.add("orange");
+                set.add("banana");
+                set.add("banana");
+                System.out.println("using enhanced for loop");
+                for(String s:set) {
+                        System.out.println(s);
+                }
+                
+                System.out.println("using iterator");
+                Iterator<String> it=set.iterator();
+                while(it.hasNext()) {
+                        System.out.println(it.next());
+                }
+                
+                System.out.println("using foreach-----modern way");
+                set.forEach(elt->System.out.println(elt));
+                
+
+        }
+
+}
+
+
+package com.boa.training.collections;
+
+public class 
+package com.boa.training.collections;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class SetTest2 {
+
+        public static void main(String[] args) {
+                // TODO Auto-generated method stub
+                Set<Customer> set=new HashSet<>();
+                set.add(new Customer(1001, "Arjun"));
+                set.add(new Customer(1001, "Arjun"));
+                set.add(new Customer(1002, "Ramesh"));
+                set.add(new Customer(1003, "Surya"));
+                set.add(new Customer(1003, "Surya"));
+                set.forEach(c->System.out.println(c));
+
+        }
+
+}
+{
+        private int id;
+        private String name;
+        public int getId() {
+                return id;
+        }
+        public void setId(int id) {
+                this.id = id;
+        }
+        public String getName() {
+                return name;
+        }
+        public void setName(String name) {
+                this.name = name;
+        }
+        public Customer(int id, String name) {
+                super();
+                this.id = id;
+                this.name = name;
+        }
+        @Override
+        public String toString() {
+                return "Customer [id=" + id + ", name=" + name + "]";
+        }
+        
+        
+
+}
+
+package com.boa.training.collections;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class SetTest2 {
+
+        public static void main(String[] args) {
+                // TODO Auto-generated method stub
+                Set<Customer> set=new HashSet<>();
+                set.add(new Customer(1001, "Arjun"));
+                set.add(new Customer(1001, "Arjun"));
+                set.add(new Customer(1002, "Ramesh"));
+                set.add(new Customer(1003, "Surya"));
+                set.add(new Customer(1003, "Surya"));
+                set.forEach(c->System.out.println(c));
+
+        }
+
+}
+
+
+
+Customer.java
+
+package com.boa.training.collections;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class SetTest2 {
+
+        public static void main(String[] args) {
+                // TODO Auto-generated method stub
+                Set<Customer> set=new HashSet<>();
+                set.add(new Customer(1001, "Arjun"));
+                set.add(new Customer(1001, "Arjun"));
+                set.add(new Customer(1002, "Ramesh"));
+                set.add(new Customer(1003, "Surya"));
+                set.add(new Customer(1003, "Surya"));
+                set.forEach(c->System.out.println(c));
+
+        }
+
+}
+
+
+
+package com.boa.training.collections;
+
+public class Customer {
+        private int id;
+        private String name;
+        public int getId() {
+                return id;
+        }
+        public void setId(int id) {
+                this.id = id;
+        }
+        public String getName() {
+                return name;
+        }
+        public void setName(String name) {
+                this.name = name;
+        }
+        public Customer(int id, String name) {
+                super();
+                this.id = id;
+                this.name = name;
+        }
+        @Override
+        public String toString() {
+                return "Customer [id=" + id + ", name=" + name + "]";
+        }
+        @Override
+        public int hashCode() {
+                // TODO Auto-generated method stub
+                System.out.println("hashcode  of "+id);
+                return id ^  name.hashCode();
+        }
+        @Override
+        public boolean equals(Object obj) {
+                // TODO Auto-generated method stub
+                
+                boolean eq=false;
+                Customer c=(Customer)obj;
+                System.out.println("equals ---comparing "+id+" with "+c.id);
+                if(id==c.id && name.equals(c.name)) {
+                        eq=true;
+                }
+                return eq;
+        }
+        
+        
+
+}
+
+
+package com.boa.training.collections;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class SetTest2 {
+
+        public static void main(String[] args) {
+                // TODO Auto-generated method stub
+                Set<Customer> set=new HashSet<>();
+                set.add(new Customer(1001, "Arjun"));
+                set.add(new Customer(1001, "Arjun"));
+                set.add(new Customer(1002, "Ramesh"));
+                set.add(new Customer(1003, "Surya"));
+                set.add(new Customer(1003, "Surya"));
+                set.forEach(c->System.out.println(c));
+
+        }
+
+}
+
+ 
+package com.boa.training.collections;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class TreeSetTest {
+
+        public static void main(String[] args) {
+                
+                        Set<String> set=new TreeSet<>();
+                        
+                        set.add("orange");
+                        set.add("banana");
+                        set.add("banana");
+                        set.add("grape");
+                        set.add("mango");
+                        set.add("apple");
+                        System.out.println("using enhanced for loop");
+                        for(String s:set) {
+                                System.out.println(s);
+                        }
+                        
+
+        }
+
+}
+
+package com.boa.training.collections;
+
+import java.util.Set;
+import java.util.TreeSet;
+
+class  Pair implements  Comparable<Pair>{
+        private int first;
+        private int second;
+        public Pair(int first, int second) {
+                super();
+                this.first = first;
+                this.second = second;
+        }
+        @Override
+        public String toString() {
+                return "Pair [first=" + first + ", second=" + second + "]";
+        }
+        @Override
+        public int compareTo(Pair p) {
+                // TODO Auto-generated method stub
+                int comp=0;
+                if(first<p.first) {
+                        comp=-1;
+                }
+                else if(first>p.first) {
+                        comp=1;
+                }
+                return comp;
+        }
+        
+        
+}
+
+public class TreesetTest2 {
+public static void main(String[] args) {
+        Set<Pair> set=new TreeSet<>();
+        set.add(new Pair(23,11));
+        set.add(new Pair(22,5));
+        set.add(new Pair(12,5));
+        //set.add(new Pair(12,8));
+        System.out.println(set);
+}
+}
+
+
+
+
+package com.boa.training.collections;
+
+import java.util.Comparator;
+import java.util.Set;
+import java.util.TreeSet;
+
+class  Pair implements  Comparable<Pair>{
+        private int first;
+        private int second;
+        public Pair(int first, int second) {
+                super();
+                this.first = first;
+                this.second = second;
+        }
+        @Override
+        public String toString() {
+                return "Pair [first=" + first + ", second=" + second + "]";
+        }
+        @Override
+        public int compareTo(Pair p) {
+                // TODO Auto-generated method stub
+                int comp=0;
+                if(first<p.first) {
+                        comp=-1;
+                }
+                else if(first>p.first) {
+                        comp=1;
+                }
+                return comp;
+        }
+        public int getFirst() {
+                return first;
+        }
+        public void setFirst(int first) {
+                this.first = first;
+        }
+        public int getSecond() {
+                return second;
+        }
+        public void setSecond(int second) {
+                this.second = second;
+        }
+        
+        
+}
+
+public class TreesetTest2 {
+public static void main(String[] args) {
+        Comparator<Pair> pairComparator=new Comparator<Pair>() {
+                
+                @Override
+                public int compare(Pair o1, Pair o2) {
+                        // TODO Auto-generated method stub
+                        int comp=0;
+                        comp= Integer.valueOf(o1.getFirst()+o1.getSecond()).compareTo(Integer.valueOf(o2.getFirst()+
+                                        o2.getSecond()));
+                        return comp;
+                }
+        };
+        Set<Pair> set=new TreeSet<>(pairComparator);
+        set.add(new Pair(23,11));
+        set.add(new Pair(22,5));
+        set.add(new Pair(12,5));
+        set.add(new Pair(12,22));
+        set.add(new Pair(23,13));
+        System.out.println(set);
+}
+}
+
+
+package com.boa.training.collections;
+
+import java.util.Comparator;
+import java.util.Set;
+import java.util.TreeSet;
+
+
+
+public class TreesetTest3 {
+public static void main(String[] args) {
+        Comparator<Pair> pairComparator=(o1,o2)->{
+                        int comp=0;
+                        comp= Integer.valueOf(o1.getFirst()+o1.getSecond()).compareTo(Integer.valueOf(o2.getFirst()+
+                                        o2.getSecond()));
+                        return comp;
+                };
+        
+        Set<Pair> set=new TreeSet<>(pairComparator);
+        set.add(new Pair(23,11));
+        set.add(new Pair(22,5));
+        set.add(new Pair(12,5));
+        set.add(new Pair(12,22));
+        set.add(new Pair(23,13));
+        System.out.println(set);
+}
+}
+
+
+package com.boa.training.threads;
+
+class First implements Runnable{
+
+        @Override
+        public void run() {
+                // TODO Auto-generated method stub
+                for(int i=1;i<=50;i++) {
+                        System.out.println("Inside first thread "+i);
+                }
+        }
+        
+}
+
+class Second implements Runnable{
+
+        @Override
+        public void run() {
+                // TODO Auto-generated method stub
+                for(int i=1;i<=50;i++) {
+                        System.out.println("Inside second thread "+i);
+                }
+        }
+        
+}
+
+public class ThreadTest1 {
+public static void main(String[] args) {
+        First first=new First();
+        Second second=new Second();
+        
+        Thread t1=new Thread(first);
+        Thread t2=new Thread(second);
+        
+        t1.start();
+        t2.start();
+}
+}
+
+
+
+
+package com.boa.training.threads;
+
+class FirstThread extends Thread{
+
+        @Override
+        public void run() {
+                // TODO Auto-generated method stub
+                for(int i=1;i<=50;i++) {
+                        System.out.println("Inside first thread "+i);
+                }
+        }
+        
+}
+
+class SecondThread extends Thread{
+
+        @Override
+        public void run() {
+                // TODO Auto-generated method stub
+                for(int i=1;i<=50;i++) {
+                        System.out.println("Inside second thread "+i);
+                }
+        }
+        
+}
+
+public class ThreadTest2 {
+public static void main(String[] args) {
+        FirstThread t1=new FirstThread();
+        SecondThread t2=new SecondThread();
+        
+        t1.start();
+        t2.start();
+}
+}
+
+
+
+
+package com.boa.training.web;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+/**
+ * Servlet implementation class FirstServlet
+ */
+@WebServlet("/FirstServlet")
+public class FirstServlet extends HttpServlet {
+        private static final long serialVersionUID = 1L;
+       
+    /**
+     * @see HttpServlet#HttpServlet()
+     */
+    public FirstServlet() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
+
+        /**
+         * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+         */
+        protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+                // TODO Auto-generated method stub
+                //response.getWriter().append("Served at: ").append(request.getContextPath());
+                PrintWriter out=response.getWriter();
+                response.setContentType("text/html");
+                out.println("<html><body>");
+                out.println("<h2>Welcome to Servlets deployed in Tomcat</h2>");
+                out.println("</body></html>");
+                out.close();
+        }
+
+        /**
+         * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+         */
+        protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+                // TODO Auto-generated method stub
+                doGet(request, response);
+        }
+
+}
+
+
+jar tvf c:\jars\testwebapp.war
+
+cd c:\apache-tomcat-9.0.124\bin
+
+set JAVA_HOME=c:\Program Files\OpenLogic\jdk-21.0.13.9-hotspot
+
+startup
+
+
+open the url http://localhost:8080/testwebapp/welcome in the browser
+
+<dependencies>
+  
+  <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-core -->
+<dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-core</artifactId>
+    <version>5.2.4.RELEASE</version>
+</dependency>
+  <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-core -->
+<dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-context</artifactId>
+    <version>5.2.4.RELEASE</version>
+</dependency>
+
+  </dependencies>
+
+package com.boa.training.beans;
+
+public class Customer {
+        private int id;
+        private String name;
+        private Address address;
+        public int getId() {
+                return id;
+        }
+        public void setId(int id) {
+                this.id = id;
+        }
+        public String getName() {
+                return name;
+        }
+        public void setName(String name) {
+                this.name = name;
+        }
+        public Address getAddress() {
+                return address;
+        }
+        public void setAddress(Address address) {
+                this.address = address;
+        }
+        public Customer(int id, String name, Address address) {
+                super();
+                this.id = id;
+                this.name = name;
+                this.address = address;
+        }
+        public Customer() {
+                super();
+                // TODO Auto-generated constructor stub
+        }
+        
+        
+
+}
+
+
+package com.boa.training.beans;
+
+public class Address {
+        private String location;
+        private String city;
+        public String getLocation() {
+                return location;
+        }
+        public void setLocation(String location) {
+                this.location = location;
+        }
+        public String getCity() {
+                return city;
+        }
+        public void setCity(String city) {
+                this.city = city;
+        }
+        public Address(String location, String city) {
+                super();
+                this.location = location;
+                this.city = city;
+        }
+        public Address() {
+                super();
+                // TODO Auto-generated constructor stub
+        }
+        
+        
+        
+        
+}
+
+
+package com.boa.training.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import com.boa.training.beans.Address;
+import com.boa.training.beans.Customer;
+
+@Configuration
+public class AppConfig {
+        
+        @Bean(name = "customer1")
+        public Customer customer() {
+                return new Customer(1001, "Rajiv", new Address("Hebbal", "Bangalore"));
+                                
+        }
+        
+
+}
+
+
+
+package com.boa.training.app;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import com.boa.training.beans.Address;
+import com.boa.training.beans.Customer;
+import com.boa.training.config.AppConfig;
+
+public class App1 {
+public static void main(String[] args) {
+        ApplicationContext context=new AnnotationConfigApplicationContext(AppConfig.class);
+        Customer customer1=context.getBean(Customer.class);
+        System.out.println(customer1.getId()+"\t"+customer1.getName());
+        Address address=customer1.getAddress();
+        System.out.println(address.getLocation()+"\t"+address.getCity());
+}
+}
+
+
+package com.boa.training.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import com.boa.training.beans.Address;
+import com.boa.training.beans.Customer;
+
+@Configuration
+public class AppConfig {
+        
+        @Bean(name = "customer1")
+        public Customer customer() {
+                return new Customer(1001, "Rajiv");
+                                
+        }
+        
+        @Bean(name = "customerx")
+        public Customer customerx() {
+                return new Customer(1002, "Arvind");
+                                
+        }
+        
+        @Bean
+        public Address address1() {
+                return new Address("T.Nagar","Chennai");
+        }
+}
+
+
+package com.boa.training.app;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import com.boa.training.beans.Address;
+import com.boa.training.beans.Customer;
+import com.boa.training.config.AppConfig;
+
+public class App1 {
+public static void main(String[] args) {
+        ApplicationContext context=new AnnotationConfigApplicationContext(AppConfig.class);
+        Customer customer1=(Customer)context.getBean("customerx");
+        System.out.println(customer1.getId()+"\t"+customer1.getName());
+        Address address=customer1.getAddress();
+        System.out.println(address);
+        //System.out.println(address.getLocation()+"\t"+address.getCity());
+        
+        
+
+}
+}
+
+
+package com.boa.training.beans;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class Customer {
+        private int id;
+        private String name;
+        @Autowired
+        private Address address;
+        public int getId() {
+                return id;
+        }
+        public void setId(int id) {
+                this.id = id;
+        }
+        public String getName() {
+                return name;
+        }
+        public void setName(String name) {
+                this.name = name;
+        }
+        public Address getAddress() {
+                return address;
+        }
+        public void setAddress(Address address) {
+                this.address = address;
+        }
+        public Customer(int id, String name, Address address) {
+                super();
+                this.id = id;
+                this.name = name;
+                this.address = address;
+        }
+        public Customer() {
+                super();
+                // TODO Auto-generated constructor stub
+        }
+        public Customer(int id, String name) {
+                super();
+                this.id = id;
+                this.name = name;
+        }
+        
+        
+        
+        
+
+}
+
+
+
+package com.boa.training.beans;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class Employee {
+        private int empId;
+        private String name;
+        private String designation;
+        @Autowired
+        private List<Address> addresses;
+        public int getEmpId() {
+                return empId;
+        }
+        public void setEmpId(int empId) {
+                this.empId = empId;
+        }
+        public String getName() {
+                return name;
+        }
+        public void setName(String name) {
+                this.name = name;
+        }
+        public String getDesignation() {
+                return designation;
+        }
+        public void setDesignation(String designation) {
+                this.designation = designation;
+        }
+        public List<Address> getAddresses() {
+                return addresses;
+        }
+        public void setAddresses(List<Address> addresses) {
+                this.addresses = addresses;
+        }
+        public Employee(int empId, String name, String designation) {
+                super();
+                this.empId = empId;
+                this.name = name;
+                this.designation = designation;
+        }
+        public Employee() {
+                super();
+                // TODO Auto-generated constructor stub
+        }
+        
+        
+
+}
+
+
+package com.boa.training.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import com.boa.training.beans.Address;
+import com.boa.training.beans.Customer;
+import com.boa.training.beans.Employee;
+
+@Configuration
+public class AppConfig1 {
+        
+        @Bean
+        public Employee employee() {
+                return new Employee(3244, "Arvind", "Developer");
+        }
+        
+        @Bean
+        public Address address1() {
+                return new Address("T.Nagar","Chennai");
+        }
+        
+        @Bean
+        public Address address2() {
+                return new Address("Madhapur","Hyderabad");
+        }
+        
+        @Bean
+        public Address address3() {
+                return new Address("Sector-17","Noida");
+        }
+}
+
+
+package com.boa.training.app;
+
+import java.util.List;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import com.boa.training.beans.Address;
+import com.boa.training.beans.Employee;
+import com.boa.training.config.AppConfig1;
+
+public class App2 {
+public static void main(String[] args) {
+        ApplicationContext context=new AnnotationConfigApplicationContext(AppConfig1.class);
+        Employee employee=context.getBean(Employee.class);
+        System.out.println(employee.getEmpId()+"\t"+employee.getName()+"\t"+employee.getDesignation());
+        List<Address> addresses=employee.getAddresses();
+        addresses.forEach(address->System.out.println(address.getLocation()+"\t"+address.getCity()));
+        
+        
+
+}
+}
+
+<dependencies>
+  <dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-webmvc</artifactId>
+    <version>5.2.4.RELEASE</version>
+</dependency>
+
+  </dependencies>
+
+
+package com.boa.training.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+import org.springframework.web.servlet.view.InternalResourceViewResolver;
+
+@Configuration
+@EnableWebMvc
+@ComponentScan("com.boa.training.beans")
+public class WebConfig {
+       /* @Bean
+        public InternalResourceViewResolver viewResolver() {
+                InternalResourceViewResolver resolver=new InternalResourceViewResolver();
+                resolver.setPrefix("/WEB-INF/views");
+                resolver.setSuffix(".jsp");
+                return resolver;
+        }
+*/
+        
+}
+
+
+
+package com.boa.training.beans;
+
+import org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer;
+
+import com.boa.training.config.WebConfig;
+
+public class MyInitailizer extends AbstractAnnotationConfigDispatcherServletInitializer{
+
+        @Override
+        protected Class<?>[] getRootConfigClasses() {
+                // TODO Auto-generated method stub
+                return null;
+        }
+
+        @Override
+        protected Class<?>[] getServletConfigClasses() {
+                // TODO Auto-generated method stub
+                return new Class[] {WebConfig.class};
+        }
+
+        @Override
+        protected String[] getServletMappings() {
+                // TODO Auto-generated method stub
+                return new String[] {"/"};
+        }
+
+}
+
+
+package com.boa.training.beans;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+@Controller
+public class HelloController {
+        
+        @GetMapping("/hello")
+        @ResponseBody
+        public String hello() {
+                return "<h2>Welcome to Spring WebMVC</h2>";
+        }
+
+}
+
+https://survey.zohopublic.com/zs/Y4CGSI
