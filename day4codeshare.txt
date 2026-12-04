@@ -4,7 +4,6 @@ ENV VARIABLE:
     
     OPENAI_API_KEY
     
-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
 
 
 spring.ai.openai.api-key=${OPENAI_API_KEY}
@@ -92,10 +91,7 @@ public class NlpController {
 }
 
 
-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
 
-
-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
 
 https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi
 
