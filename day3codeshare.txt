@@ -1,0 +1,487 @@
+https://github.com/psnirmala/boaadvjava12thdecc2026
+
+
+https://drive.google.com/file/d/1H_qJFHCk3_Yx3cu6mONnerBmI1Qn0KzF/view?usp=sharing
+
+set JAVA_HOME=c:\Program Files\OpenLogic\jdk-21.0.13.9-hotspot
+
+http://localhost:8080/SpringWebApp/hello
+
+
+https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.45/bin/apache-tomcat-10.1.45-windows-x64.zip
+
+cd \apache-tomcat-10.1.45\bin
+
+shutdown
+startup
+
+
+http://start.spring.io
+
+
+package com.boa.training.firstspringbootapp;
+
+
+http://localhost:8080/welcome
+
+
+
+
+
+server.port=8090
+
+package com.boa.training.sampleapp;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class Util {
+        
+public String getMessage() {
+                return "Message  from  util";
+        }
+
+}
+
+package com.boa.training.sampleapp;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class FirstController {
+        
+        @Autowired
+        private Util util;
+        
+        @GetMapping("/welcome")
+        public String message() {
+                String msg= "<html><body><h2>Welcome to Spring Boot";
+                msg+=util.getMessage();
+                msg+="</h2></body></html>";
+                return msg;
+        }
+
+}
+
+Employee.java
+
+package com.boa.training.restapp.model;
+
+
+public class Employee {
+        private int id;
+        private String name;
+        private String designation;
+        public int getId() {
+                return id;
+        }
+        public void setId(int id) {
+                this.id = id;
+        }
+        public String getName() {
+                return name;
+        }
+        public void setName(String name) {
+                this.name = name;
+        }
+        public String getDesignation() {
+                return designation;
+        }
+        public void setDesignation(String designation) {
+                this.designation = designation;
+        }
+        public Employee(int id, String name, String designation) {
+                super();
+                this.id = id;
+                this.name = name;
+                this.designation = designation;
+        }
+        public Employee() {
+                super();
+                // TODO Auto-generated constructor stub
+        }
+        @Override
+        public String toString() {
+                return "Employee [id=" + id + ", name=" + name + ", designation=" + designation + "]";
+        }
+        public Employee(String name, String designation) {
+                super();
+                this.name = name;
+                this.designation = designation;
+        }
+        
+        
+
+}
+
+
+
+EmployeeService.java
+
+
+package com.boa.training.restapp.service;
+
+
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeMap;
+
+import org.springframework.stereotype.Service;
+
+import com.boa.training.restapp.model.Employee;
+
+
+@Service
+
+public class EmployeeService {
+        private TreeMap<Integer,Employee> map=new TreeMap<>();
+
+        public EmployeeService() {
+                super();
+                // TODO Auto-generated constructor stub
+                map.put(1001, new Employee(1001, "Arvind", "Developer"));
+                map.put(1002, new Employee(1002, "Surya", "Accountant"));
+                map.put(1003, new Employee(1003, "Deva", "Architect"));
+        }
+        
+        public Employee findEmployee(int id)
+        {
+                return map.get(id);
+        }
+        
+        public List<Employee> getAllEmployees()
+        {
+                return new ArrayList<>(map.values());
+        }
+        
+        public int addEmployee(Employee e)
+        {
+                int id=map.lastKey()+1;
+                e.setId(id);
+                map.put(id, e);
+                return id;
+        }
+        
+        public int updateEmployee(int id,Employee e)
+        {
+                Employee e1=map.get(id);
+                e1.setName(e.getName());
+                e1.setDesignation(e.getDesignation());
+                return id;
+        }
+        
+        public int removeEmployee(int id) {
+                map.remove(id);
+                return id;
+        }
+}
+
+
+
+EmployeeController.java
+
+package com.boa.training.restapp.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.boa.training.restapp.model.Employee;
+import com.boa.training.restapp.service.EmployeeService;
+
+@RestController
+@RequestMapping("/emp") //can be accessed through url http://localhost:8080/emp
+public class EmployeeController {
+
+        @Autowired
+        private EmployeeService service;
+        //http://localhost:8080/emp/1001---1001 will be assigned to {id}
+        @GetMapping(path="/{id}",produces = {MediaType.APPLICATION_JSON_VALUE,MediaType.TEXT_PLAIN_VALUE})
+        public ResponseEntity<?> getEmployeeDetail(@PathVariable("id")int empId) 
+        {
+                Employee employee=service.findEmployee(empId);
+                if(employee==null) {
+                        return new ResponseEntity<String>("No such employee with ID "+empId,
+                                        HttpStatus.BAD_REQUEST);
+                }
+                return new ResponseEntity<Employee>(employee,HttpStatus.OK);
+        }
+        
+        //url for this will be http://localhost:8080/emp
+        @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
+        public ResponseEntity<List<Employee>> getAllEmployees()
+        {
+                List<Employee> employees=service.getAllEmployees();
+                return new ResponseEntity<>(employees,HttpStatus.OK);
+        }
+        
+        @PostMapping(produces = MediaType.TEXT_PLAIN_VALUE,consumes = MediaType.APPLICATION_JSON_VALUE
+                        )
+        public ResponseEntity<String> addEmployee( @RequestBody Employee e)
+        {
+                System.out.println(e);
+                int id=service.addEmployee(e);
+                return new ResponseEntity<String>("Employee with id "+id+" added successfully",
+                                HttpStatus.CREATED);
+        }
+        @PutMapping(path="/{id}",produces = MediaType.TEXT_PLAIN_VALUE,consumes = MediaType.APPLICATION_JSON_VALUE)
+        public ResponseEntity<String> updateEmployee(@PathVariable("id")int id,@RequestBody Employee e)
+        {
+                Employee emp=service.findEmployee(id);
+                if(emp==null) {
+                        return new ResponseEntity<String>("No such employee with ID "+id,
+                                        HttpStatus.BAD_REQUEST);
+                }
+                int empId=service.updateEmployee(id, e);
+                return new ResponseEntity<String>("Employee with id "+empId+" updated successfully",
+                                HttpStatus.OK);
+        }
+        @DeleteMapping(path="/{id}",produces = MediaType.TEXT_PLAIN_VALUE)
+        public ResponseEntity<String> removeEmployee(@PathVariable("id")int empId)
+        {
+                Employee emp=service.findEmployee(empId);
+                if(emp==null) {
+                        return new ResponseEntity<String>("No such employee with ID "+empId,
+                                        HttpStatus.BAD_REQUEST);
+                }
+                int id=service.removeEmployee(empId);
+                return new ResponseEntity<String>("Employee with id "+id+" removed successfully",
+                                HttpStatus.OK);
+        }
+}
+
+https://downloads.mysql.com/archives/get/p/23/file/mysql-5.1.39-winx64.msi
+
+password123   ---- mysql root password
+
+mysql> create database trainingdb;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> use trainingdb;
+Database changed
+
+mysql> create table employee_tbl(emp_id integer primary key auto_increment,emp_name varchar(20),designation varchar(20));
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> insert into employee_tbl values(5001,"Arvind","Developer");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into employee_tbl values(5002,"David","Accountant");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee_tbl values(5003,"Arjun","Architect");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employee_tbl;
+
+
+<dependency>
+    <groupId>mysql</groupId>
+    <artifactId>mysql-connector-java</artifactId>
+    <version>5.1.39</version>
+</dependency>
+
+application.properties
+
+spring.datasource.url=jdbc:mysql://localhost:3306/trainingdb
+spring.datasource.username=root
+spring.datasource.password=password123
+spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+
+
+
+package com.boa.training.restjpaapp.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="employee_tbl")
+public class Employee {
+        @Id
+        @Column(name = "emp_id")
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private int id;
+        @Column(name = "emp_name")
+        private String name;
+        private String designation;
+        public int getId() {
+                return id;
+        }
+        public void setId(int id) {
+                this.id = id;
+        }
+        public String getName() {
+                return name;
+        }
+        public void setName(String name) {
+                this.name = name;
+        }
+        public String getDesignation() {
+                return designation;
+        }
+        public void setDesignation(String designation) {
+                this.designation = designation;
+        }
+        public Employee(int id, String name, String designation) {
+                super();
+                this.id = id;
+                this.name = name;
+                this.designation = designation;
+        }
+        public Employee() {
+                super();
+                // TODO Auto-generated constructor stub
+        }
+        @Override
+        public String toString() {
+                return "Employee [id=" + id + ", name=" + name + ", designation=" + designation + "]";
+        }
+        public Employee(String name, String designation) {
+                super();
+                this.name = name;
+                this.designation = designation;
+        }
+        
+        
+
+}
+
+
+
+package com.boa.training.restjpaapp.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.boa.training.restjpaapp.model.Employee;
+
+public interface EmployeeRepository extends JpaRepository<Employee, Integer> {
+
+}
+
+
+
+package com.boa.training.restjpaapp.service;
+
+
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeMap;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.boa.training.restjpaapp.model.Employee;
+import com.boa.training.restjpaapp.repository.EmployeeRepository;
+
+
+@Service
+
+public class EmployeeService {
+        @Autowired
+        private EmployeeRepository repository;
+        
+        
+        
+        
+        
+        public Employee findEmployee(int id)
+        {
+                
+                return repository.findById(id).get();
+        }
+        
+        public List<Employee> getAllEmployees()
+        {
+                return repository.findAll();
+        }
+        
+        public int addEmployee(Employee e)
+        {
+                Employee e1=repository.saveAndFlush(e);
+                return e1.getId();
+        }
+        
+        public int updateEmployee(int id,Employee e)
+        {
+                Employee e1=repository.findById(id).get();
+                e1.setName(e.getName());
+                e1.setDesignation(e.getDesignation());
+                repository.save(e1);
+                return id;
+        }
+        
+        public int removeEmployee(int id) {
+                Employee e1=repository.findById(id).get();
+                repository.delete(e1);
+                return id;
+        }
+}
+
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-tomcat</artifactId>
+    <scope>provided</scope>
+</dependency>
+
+
+
+
+package com.boa.training.restapp;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
+
+@SpringBootApplication
+public class RestAppApplication extends SpringBootServletInitializer{
+
+        public static void main(String[] args) {
+                SpringApplication.run(RestAppApplication.class, args);
+        }
+
+        @Override
+        protected SpringApplicationBuilder configure(SpringApplicationBuilder builder) {
+                // TODO Auto-generated method stub
+                return builder.sources(RestAppApplication.class);
+        }
+
+}
+
+
+https://dlcdn.apache.org/tomcat/tomcat-11/v11.0.29/bin/apache-tomcat-11.0.29.zip
+
+
+cd  \apache-tomcat-11.0.29\bin
+
+set JAVA_HOME=c:\Program Files\OpenLogic\jdk-21.0.13.9-hotspot
+
+startup
+
+netstat -o -a|find "8080"
+
+taskkill /f /pid pidnumber
+
+http://localhost:8080/restapp/emp
+

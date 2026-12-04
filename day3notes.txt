@@ -1,0 +1,154 @@
+Developing any application using Spring without spring boot needs lot of configuration, external services and  etc.
+
+Spring Boot:
+
+Spring Boot is built on top of the Spring Framework. It simplifies spring application development by providing auto configuration, starter dependencies and embedded servers.
+
+For example , You can develop and run a web application without manually configuring web application, maven dependencies and tomcat deployment.
+
+You can create a spring boot application directly from http://start.spring.io
+
+
+
+
+Controller-----receives a http request from the client and returns a response.
+
+
+Spring Tool Suite------Eclipse + Spring Plugins
+
+@SpringBootApplication is a combination of 
+
+@SpringBootConfiguration--------Indicates that the class provides spring configuration. specialized form of 
+@Configuration
+
+@EnableAutoConfiguration-----Enables  automatic configuration based on classpath dependencies and application settings
+
+
+@ComponentScan-----searches for components in its subpackages.
+The components are prefixed with @Component, @Service, @Repository, @Controller , @RestController annotations.
+
+
+client tier---------->presentation tier------------>business tier------>integration tier----->resource tier
+			controller			service		repository		db
+
+The controllers maps a http response to an url.
+
+@RestController = @Controller + @ResponseBody
+
+Webservice is a collection of encapsulated functions accessed over internet.
+
+ie a functionality is assigned an url.
+
+SOAP----Simple Object Access Protocol---------exposes functionality
+REST----Representational State Transfer-------exposes data
+
+REST principles:
+
+1. Give Everything an ID:
+	Each data available in the server should be identified by a unique url.
+
+2. Link Things Together:
+	There should be one fixed url and from that url all other sub-urls should be dynamically discoverable and navigatable.
+This principle is also called HATEOAS principle.
+
+HATEOAS----Hypermedia As The Engine Of Application State
+
+3. Use standard http methods.
+
+Any data should support CRUD operations.
+	rdbms		REST
+C-------insert-----------POST
+R-------select-----------GET
+U-------update-----------PUT
+D-------delete-----------DELETE
+
+4. Support Multiple Represenations
+
+In REST, a single url should be capable to support multiple formats.
+
+
+
+
+
+GET http://example.com/employee/12244
+Accept: application/json
+
+response:
+
+{
+"id":12244,
+"name":"Arvind Sharma",
+"designation":"Developer"
+}
+
+GET http://example.com/employee/12244
+Accept: application/xml
+
+<employee>
+<id>12244</id>
+<name>Arvind Sharma</name>
+<designation>Developer</designation>
+</employee>
+
+5. Use stateless communication
+
+The server should not maintain a conversational state with the client.
+ie  the server should not remember the previous calls of the client.
+Everything required to execute a request should be part of that request itself.
+
+
+
+		request
+client tier----------->controller--------->service
+	    <---------		<---------
+	    object with   	 Object
+	    http headers
+
+JPA-----Java Persistence API----provides an object oriented view of data.
+
+
+rdbms  table is mapped to a java class.
+each row in the table is mapped to a java object.	
+
+class Employee{
+	int id;
+	String name;------------------------------employee table with fields id,name and designation
+	String designation;
+}
+
+JPA is a layer on top of orm tools.
+
+orm----object relational mapping.
+
+by default, in spring boot jpa works on top of a orm tool called hibernate.
+
+
+
+java app------->jpa
+	         |
+		orm
+		 |
+		jdbc-------needs a jdbc driver (format of a jar file) provided by the database vendor.
+		 |
+		db
+
+client tier---------->presentation tier------------>business tier------>integration tier----->resource tier
+			controller			service		repository		db
+						  EmployeeService	EmployeeRepository employee_tbl
+
+
+
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-tomcat</artifactId>
+    <scope>provided</scope>
+</dependency>
+
+The scope provided tells maven that the external tomcat server will provide the servlet container.
+
+Need to extend SpringBootServletInitializer:
+
+It allows an external servlet container such as tomcat to initialize your spring application when the 
+war file is deployed.
+

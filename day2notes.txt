@@ -180,6 +180,6 @@ class Customer{
 
 The autowired annotation will automatically inject an available address object into the customer object.
 
-Developing a web application using Spring without spring boot:
+
 
 
