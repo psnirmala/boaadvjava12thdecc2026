@@ -1,0 +1,148 @@
+NLP:
+It enables computers to understand, interpret and analyze human languages.
+
+
+
+client tier------->presentation tier-------->business tier---->integration tier----->resource tier
+angular		   controller			service		jpa repository		DB
+
+CORS-----Cross-Origin Resource Sharing----controls whether a web application running on one origin can 
+access resources from another origin.
+
+
+
+
+
+
+Angular front end-----http://localhost:4200
+spring boot  back end-----http://localhost:8080
+
+By default ,  the browser will block angular to access response from a different origin
+	   cross origin request
+angular app------------------->spring boot app
+
+
+Spring Security  is a powerful security framework for java and spring boot applications.
+Provides:
+
+Authentication
+Authorization
+Token based authentication
+Password Encryption
+
+
+user1-----
+	  |--------role------permissions
+user2-----
+
+
+DataSource----mysql connectivity
+JdbcUserDetailsManager-----retrieves users using jdbc
+BCryptPasswordEncoder------password hashing
+AuthenticationManager------authentication coordination
+SecurityFilterChain--------Http  Security Rules
+
+JWT:
+
+JSON Web Token.
+
+JWT is a compact URL-safe token format used to securely transmit information between two parties.
+
+JWT based authentication flow:
+
+1. User sends username and password
+2. Server validates the credentials
+3. Server generates a JWT
+4. client stores the token securely
+5. client sends the token with subsequent requests
+6. server validates the token and sends the response
+
+
+1. client sends a post request along with username and password to get a token
+
+2. client uses the following header to send the token to the server.
+
+Authorization: Bearer <JWT>
+
+
+SSL is meant for data integrity and data confidentiality.
+
+data integrity---ensures that the data sent by sender is the data received by receiver.
+data confidentiality----ensures that the data is not visible to any one other than the sender and receiver.
+
+@Transactional:
+
+@Transactional annotation is used to manage database transactions automatically.
+It ensures that  a group of database operations either succeeds or fails completely.
+
+public void transfer(){
+
+	Account acc=repository.findByKey(34322);
+	acc.setBalance(acc.getBalance()-5000);
+	repository.save(acc);
+	Account targetAcc=repository.findBy(34327);
+	targetAcc.setBalance(targetAcc.getBalance()+5000);
+	//some exception
+	repository.save(targetAcc);
+}
+
+a()---->b()
+
+void a(){
+....
+b()
+......
+}
+@Transactional(TxType.REQUIRED)
+void b(){
+
+}
+
+attributes of method b		method a		method b
+
+REQUIRED			 Tx A			Tx A
+				   _			Tx A
+
+REQUIRES_NEW			Tx A			Tx B
+				  _			Tx A
+
+MANDATORY			Tx A			Tx A
+				 -			Exception
+
+SUPPORTS			-			-
+				Tx A			Tx A
+
+NOT_SUPPORTED			-			-
+				Tx A			-
+
+NEVER				-			-
+				Tx A			Exception
+
+
+
+Heap Dump:
+
+It is a snapshot of java heap memory at a particular point in time.
+
+use heap dumps to analyze:
+
+Memory leaks
+Excessive memory consumption
+
+
+Memory leak is a situation where  a java application contiues holding references to objects that are no longer needed.
+
+jhat-----java heap analysis tool.
+
+Dead Lock:
+
+when two threads are waiting for each  other to release an object , it is called deadlock situation.
+
+
+
+
+
+
+	
+	
+

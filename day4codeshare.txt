@@ -1,0 +1,645 @@
+https://github.com/psnirmala/boaadvjava12thdecc2026
+
+ENV VARIABLE:
+    
+    OPENAI_API_KEY
+    
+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
+
+
+spring.ai.openai.api-key=${OPENAI_API_KEY}
+spring.ai.openai.chat.model=gpt-4o-mini
+
+
+
+package com.boa.training.nlp.model;
+
+public record NlpRequest(String text) {
+
+}
+
+
+
+package com.boa.training.nlp.service;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.stereotype.Service;
+
+@Service
+public class NlpService {
+        private final ChatClient chatClient;
+
+        public NlpService(ChatClient.Builder builder) {
+                super();
+                this.chatClient = builder.build();
+        }
+        
+        public String analyzeText(String text) {
+                String response=chatClient.prompt()
+                                                        .system("""
+                                                                        You are an expert NLP assistant.
+                                                                        Analyze the user provided text.
+                                                                        Return the following information.
+                                                                        1. Sentiment: Positive, Negative or Neutral
+                                                                        2. Summary: Brief summary of text
+                                                                        3. Language: Identify the language
+                                                                        
+                                                                        Keep the response simple and readable
+                                                                        """)
+                                                        .user(text)
+                                                        .call()
+                                                        .content();
+                return response;
+                                                        
+        }
+
+}
+
+
+package com.boa.training.nlp.controller;
+
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.boa.training.nlp.model.NlpRequest;
+import com.boa.training.nlp.service.NlpService;
+
+@RestController
+@RequestMapping("/api/nlp")
+public class NlpController {
+        
+        private final NlpService nlpService;
+
+        public NlpController(NlpService nlpService) {
+                super();
+                this.nlpService = nlpService;
+        }
+        
+        @PostMapping("/analyze")
+        public Map<String, String> analyze(@RequestBody NlpRequest request){
+                String result=nlpService.analyzeText(request.text());
+                return Map.of("analysis",result);                
+        }
+        
+        
+        
+
+}
+
+
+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
+
+
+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
+
+https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi
+
+
+https://drive.google.com/file/d/1Xum4TBU6OsJvv6CxTFSjpYyFJgmZ1bjf/view?usp=sharing
+
+package com.boa.training.restjpaapp.controller;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.boa.training.restjpaapp.model.Employee;
+import com.boa.training.restjpaapp.service.EmployeeService;
+
+@RestController
+@CrossOrigin(origin //can be accessed through url http://localhost:8080/emp
+public class EmployeeController {s = { "http://localhost:4200"})
+@RequestMapping("/emp")
+
+        
+        private  final EmployeeService service;
+        
+        
+        public EmployeeController(EmployeeService service) {
+                super();
+                this.service = service;
+        }
+
+        //http://localhost:8080/emp/1001---1001 will be assigned to {id}
+        @GetMapping(path="/{id}",produces = {MediaType.APPLICATION_JSON_VALUE,MediaType.TEXT_PLAIN_VALUE})
+        public ResponseEntity<?> getEmployeeDetail(@PathVariable("id")int empId) 
+        {
+                Employee employee=service.findEmployee(empId);
+                if(employee==null) {
+                        return new ResponseEntity<String>("No such employee with ID "+empId,
+                                        HttpStatus.BAD_REQUEST);
+                }
+                return new ResponseEntity<Employee>(employee,HttpStatus.OK);
+        }
+        
+        //url for this will be http://localhost:8080/emp
+        @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
+        public ResponseEntity<List<Employee>> getAllEmployees()
+        {
+                List<Employee> employees=service.getAllEmployees();
+                return new ResponseEntity<>(employees,HttpStatus.OK);
+        }
+        
+        @PostMapping(produces = MediaType.TEXT_PLAIN_VALUE,consumes = MediaType.APPLICATION_JSON_VALUE
+                        )
+        public ResponseEntity<String> addEmployee( @RequestBody Employee e)
+        {
+                System.out.println(e);
+                int id=service.addEmployee(e);
+                return new ResponseEntity<String>("Employee with id "+id+" added successfully",
+                                HttpStatus.CREATED);
+        }
+        @PutMapping(path="/{id}",produces = MediaType.TEXT_PLAIN_VALUE,consumes = MediaType.APPLICATION_JSON_VALUE)
+        public ResponseEntity<String> updateEmployee(@PathVariable("id")int id,@RequestBody Employee e)
+        {
+                Employee emp=service.findEmployee(id);
+                if(emp==null) {
+                        return new ResponseEntity<String>("No such employee with ID "+id,
+                                        HttpStatus.BAD_REQUEST);
+                }
+                int empId=service.updateEmployee(id, e);
+                return new ResponseEntity<String>("Employee with id "+empId+" updated successfully",
+                                HttpStatus.OK);
+        }
+        @DeleteMapping(path="/{id}",produces = MediaType.TEXT_PLAIN_VALUE)
+        public ResponseEntity<String> removeEmployee(@PathVariable("id")int empId)
+        {
+                Employee emp=service.findEmployee(empId);
+                if(emp==null) {
+                        return new ResponseEntity<String>("No such employee with ID "+empId,
+                                        HttpStatus.BAD_REQUEST);
+                }
+                int id=service.removeEmployee(empId);
+                return new ResponseEntity<String>("Employee with id "+id+" removed successfully",
+                                HttpStatus.OK);
+        }
+}
+
+md c:\angularapps
+
+cd c:\angularapps
+
+npm install -g @angular/cli
+
+ng new first-app --standalone --standalone --routing=false --style=css
+
+cd first-app
+
+
+ng serve
+
+src/app/employee.ts
+
+export interface  Employee{
+    id: number;
+    name: string;
+    designation: string;
+}
+
+
+src/main.ts
+
+
+import { bootstrapApplication } from '@angular/platform-browser';
+
+import { provideHttpClient } from '@angular/common/http';
+
+import { App } from './app/app';
+
+bootstrapApplication(App, {
+  providers: [
+    provideHttpClient()
+  ]
+}).catch(err => console.error(err));
+
+
+src/app/app.ts
+
+
+
+import { Component, OnInit, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { ChangeDetectorRef } from '@angular/core';
+interface Employee {
+  id: number;
+  name: string;
+  designation: string;
+}
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App implements OnInit {
+
+  private http = inject(HttpClient);
+  private cdr = inject(ChangeDetectorRef);
+
+  employees: Employee[] = [];
+
+  ngOnInit(): void {
+
+    this.http.get<Employee[]>(
+      'http://localhost:8080/emp'
+    ).subscribe({
+
+      next: (data) => {
+
+        console.log('Received:', data);
+
+        this.employees = [...data];
+        this.cdr.detectChanges();
+
+        console.log('Employees assigned:', this.employees.length);
+        console.log("data");
+
+      },
+
+      error: (error) => {
+        console.error('API Error:', error);
+      }
+
+    });
+
+  }
+}
+
+
+
+src/app/app.html
+
+
+<h1>Employee Management System</h1>
+
+<h3>Total Employees: {{ employees.length }}</h3>
+
+<table border="1" cellpadding="10">
+
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Designation</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    @for (emp of employees; track emp.id) {
+
+      <tr>
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.designation }}</td>
+      </tr>
+
+    } @empty {
+
+      <tr>
+        <td colspan="3">No employee records found</td>
+      </tr>
+
+    }
+
+  </tbody>
+
+</table>
+
+
+src/app/app.css
+
+h1 {
+    text-align: center;
+    color: darkblue;
+}
+
+table {
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: darkblue;
+    color: white;
+}
+
+td, th {
+    padding: 12px;
+    text-align: left;
+}
+
+FirstController.java
+
+package com.boa.training.security.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class FirstController {
+        
+        @GetMapping("/first")
+        public String message() {
+                return "<html><body><h2>This is a secured page</h2></body></html>";
+        }
+
+}
+
+
+spring.security.user.name=admin
+spring.security.user.password=admin123
+
+
+        <dependency>
+    <groupId>mysql</groupId>
+    <artifactId>mysql-connector-java</artifactId>
+    <version>5.1.39</version>
+</dependency>
+
+application.properties
+
+spring.datasource.url=jdbc:mysql://localhost:3306/trainingdb
+spring.datasource.username=root
+spring.datasource.password=password123
+spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+
+
+package com.boa.training.jdbcsecurity.controller;
+
+
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class FirstController {
+        
+        @GetMapping("/first")
+        public String message() {
+                return "<html><body><h2>This is a secured page</h2></body></html>";
+        }
+
+}
+
+
+package com.boa.training.jdbcsecurity.config;
+
+import javax.sql.DataSource;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.provisioning.JdbcUserDetailsManager;
+import org.springframework.security.provisioning.UserDetailsManager;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+public class SecurityConfig {
+        
+        @Bean
+        public PasswordEncoder passwordEncoder() {
+                return new BCryptPasswordEncoder();
+        }
+        
+        @Bean
+        public UserDetailsManager userDetailsManager(DataSource ds) {
+                return new JdbcUserDetailsManager(ds);
+        }
+        
+        @Bean
+        public CommandLineRunner createUsers(UserDetailsManager manager,PasswordEncoder encoder) {
+                return args->{
+                if(!manager.userExists("admin")) {
+                        manager.createUser(User.withUsername("admin").password(encoder.encode("admin123"))
+                                        .roles("ADMIN").build());
+                }
+                if(!manager.userExists("user")) {
+                        manager.createUser(User.withUsername("user").password(encoder.encode("user123"))
+                                        .roles("USER").build());
+                }
+        };
+        }
+        
+        @Bean
+        public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
+                http.authorizeHttpRequests(auth->auth.requestMatchers("/first").hasRole("ADMIN"))
+                .httpBasic(Customizer.withDefaults());
+                return http.build();
+        }
+
+}
+
+
+mysql> use trainingdb;
+Database changed
+mysql> CREATE TABLE users (
+       username VARCHAR(50) NOT NULL PRIMARY KEY,
+      password VARCHAR(500) NOT NULL,
+        enabled BOOLEAN NOT NULL
+     );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE authorities (
+      username VARCHAR(50) NOT NULL,
+        authority VARCHAR(50) NOT NULL,
+     FOREIGN KEY (username) REFERENCES users(username)
+    );
+
+
+mysql> CREATE UNIQUE INDEX ix_auth_username ON authorities (username, authority);
+
+mysql> select * from users;
+
+
+mysql> select * from authorities;
+
+https://drive.google.com/file/d/1ssD0hqo6k81BsfLCoVKXcUsW18NnnME7/view?usp=sharing
+
+POST http://localhost:8080/auth/register
+
+{
+    "username":"xuser",
+    "password":"xuser123"
+    
+ }   
+ 
+ 
+ GET http://localhost:8080/api/hello
+ 
+ 
+ package com.boa.training.ssl.controller;
+
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class FirstController {
+        
+        @GetMapping("/first")
+        public String message() {
+                return "<html><body><h2>This is a secured page</h2></body></html>";
+        }
+
+}
+
+cd C:\Users\admin\Documents\workspace-spring-tools-for-eclipse-5.4.0.RELEASE\rest-ssl-app
+
+path="c:\Program Files\OpenLogic\jdk-21.0.13.9-hotspot\bin";%path%
+
+
+
+
+keytool -genkeypair -keyalg RSA -keysize 2048 -storetype PKCS12 -keystore src/main/resources/keystore.p12 -validity 365 -storepass changeit
+
+keytool -list -v -keystore src\main\resources\keystore.p12
+
+spring.application.name=rest-ssl-app
+server.port=8443
+server.ssl.enabled=true
+server.ssl.key-store=classpath:keystore.p12
+server.ssl.key-store-password=changeit
+server.ssl.key-store-type=PKCS12
+server.ssl.key-alias=mykey
+
+https://localhost:8443/first
+
+public int updateEmployee(int id,Employee e)
+        {
+                Employee e1=repository.findById(id).get();
+                e1.setName(e.getName());
+                e1.setDesignation(e.getDesignation());
+                repository.save(e1);
+                if(e1.getDesignation().equals("CEO")) {
+                        throw new RuntimeException("Invalid designation");
+                }
+                return id;
+        }
+        
+        
+mysql> update employee_tbl  set designation="Architect" where emp_id=5002;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from employee_tbl;
+
+        
+package com.boa.training.restjpaapp.service;
+
+
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeMap;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.boa.training.restjpaapp.model.Employee;
+import com.boa.training.restjpaapp.repository.EmployeeRepository;
+
+import jakarta.transaction.Transactional;
+
+
+@Service
+
+public class EmployeeService {
+        @Autowired
+        private EmployeeRepository repository;
+        
+        
+        
+        
+        
+        public Employee findEmployee(int id)
+        {
+                Employee e=null;
+                try {
+                 e= repository.findById(id).get();
+                }catch(Exception e1) {
+                        return null;
+                }
+                return e;
+        }
+        
+        public List<Employee> getAllEmployees()
+        {
+                return repository.findAll();
+        }
+        
+        public int addEmployee(Employee e)
+        {
+                Employee e1=repository.saveAndFlush(e);
+                return e1.getId();
+        }
+        
+        @Transactional
+        public int updateEmployee(int id,Employee e)
+        {
+                Employee e1=repository.findById(id).get();
+                e1.setName(e.getName());
+                e1.setDesignation(e.getDesignation());
+                repository.save(e1);
+                if(e1.getDesignation().equals("CEO")) {
+                        throw new RuntimeException("Invalid designation");
+                }
+                return id;
+        }
+        
+        public int removeEmployee(int id) {
+                Employee e1=repository.findById(id).get();
+                repository.delete(e1);
+                return id;
+        }
+}
+
+https://drive.google.com/file/d/1S6OE9zXrWn16MXFY3rWNcmdNcDKyxNDM/view?usp=sharing
+
+vm arguments:
+    
+    -Xms20m -Xmx40m
+    
+    
+vm  arguments:
+    
+    -Xms20m -Xmx40m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=c:/heapdumps    
+    
+cd heapdumps
+
+path="c:\Program Files\OpenLogic\jdk-8.0.512.09-hotspot\bin";%path%
+
+jhat your_hprofile_file.hprof    
+
+jps -l
+
+jmap -dump:format=b,file=second.hprof pid
+
+jstack pid > thread-dump.txt
+
+https://public.dhe.ibm.com/software/websphere/appserv/support/tools/jca/jca4617.jar
+
+java -jar "C:\Users\admin\Downloads\jca4617.jar"
